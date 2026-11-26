@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX 현장 적용 사례 공유 | 사전등록</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4f5f7;
+  --ink: #192d40;
+  --sub: #566778;
+  --line: #d9e1e8;
+  --accent: #235a76;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+header { background: white; border-bottom: 1px solid var(--line); }
+.wrap { max-width: 840px; margin: 0 auto; padding: 22px 24px; }
+.brand { font-weight: 800; letter-spacing: .02em; }
+.brand span { font-weight: 400; color: var(--sub); margin-left: 12px; }
+main { padding-top: 28px !important; padding-bottom: 64px !important; }
+.eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; }
+h1 { font-size: clamp(27px, 5vw, 38px); line-height: 1.35; margin: 10px 0; }
+h2 { font-size: 23px; margin: 0 0 12px; }
+p { margin: 6px 0 14px; }
+.intro { color: var(--sub); }
+.event {
+  border-left: 3px solid var(--accent);
+  margin: 24px 0 28px;
+  padding: 4px 0 4px 16px;
+}
+.event p { margin: 0; }
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.full { grid-column: 1 / -1; }
+label, legend { font-weight: 600; }
+input, select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #aab9c7;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid #8ec4df;
+  outline-offset: 3px;
+}
+fieldset { border: 0; padding: 0; margin: 24px 0 0; }
+legend { margin-bottom: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 20px; }
+.choice { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.choice input { width: auto; accent-color: var(--accent); }
+.hint { font-size: 13px; color: var(--sub); margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+button {
+  cursor: pointer;
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.receipt { background: #eaf3f5; padding: 16px; border-radius: 6px; }
+#receiptNumber { font-family: ui-monospace, monospace; }
+dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); margin-top: 22px; }
+dt, dd { border-bottom: 1px solid var(--line); margin: 0; padding: 10px 0; }
+dt { font-weight: 600; }
+dd { overflow-wrap: anywhere; }
+footer { font-size: 13px; color: var(--sub); }
+@media (max-width: 580px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .wrap { padding-inline: 18px; }
+  .brand span { display: block; margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">솔트룩스<span>교육사업팀 · 웨비나</span></div></header>
+<main class="wrap">
+  <div class="eyebrow">WEBINAR · 사전등록</div>
+  <h1>AX 현장 적용 사례 공유</h1>
+  <p class="intro">업무에 적용한 경험을 나누고 다음 도입 과제를 함께 살펴봅니다.</p>
+  <div class="event">
+    <p>2026년 12월 10일 목요일 · 14:00–16:00</p>
+    <p>정서우 수석 · 보람시스템㈜</p>
+  </div>
+  <section class="card" id="registration">
+    <h2>참가 정보</h2>
+    <p class="intro">모든 항목을 입력한 뒤 사전등록을 제출해 주세요.</p>
+    <form id="webinarForm">
+      <div class="grid">
+        <div class="field">
+          <label for="person">이름</label>
+          <input id="person" name="person" autocomplete="name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="organization">소속</label>
+          <input id="organization" name="organization" autocomplete="organization" maxlength="100" required>
+        </div>
+        <div class="field full">
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="eventDate">행사일</label>
+          <input id="eventDate" name="eventDate" type="date" value="2026-12-10" required>
+        </div>
+        <div class="field">
+          <label for="session">세션</label>
+          <select id="session" name="session" required>
+            <option value="">세션을 선택해 주세요</option>
+            <option value="S1">생성형 AI 업무 적용 사례</option>
+            <option value="S2">프롬프트 설계 실무</option>
+            <option value="S3">데이터 거버넌스</option>
+          </select>
+        </div>
+      </div>
+      <fieldset>
+        <legend>발표 형식</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="format" value="사례 발표" required>사례 발표</label>
+          <label class="choice"><input type="radio" name="format" value="질의응답" required>질의응답</label>
+        </div>
+      </fieldset>
+      <p class="hint">제출 후 접수 내역을 화면에서 확인할 수 있습니다.</p>
+      <div class="actions">
+        <button type="submit" class="primary">사전등록 제출</button>
+        <button type="reset">다시 작성</button>
+      </div>
+    </form>
+  </section>
+  <section class="card" id="confirmation" hidden aria-labelledby="doneTitle" aria-live="polite">
+    <h2 id="doneTitle" tabindex="-1">사전등록이 완료되었습니다</h2>
+    <p>아래 접수 내역을 확인해 주세요.</p>
+    <p class="receipt">접수번호 <strong id="receiptNumber"></strong></p>
+    <dl id="summary"></dl>
+    <div class="actions"><button id="again" type="button">새로 등록</button></div>
+  </section>
+</main>
+<footer class="wrap">솔트룩스 교육사업팀 · edu-biz@saltlux.example</footer>
+<script>
+'use strict';
+const form = document.getElementById('webinarForm');
+const registration = document.getElementById('registration');
+const confirmation = document.getElementById('confirmation');
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const session = document.getElementById('session');
+  const values = [
+    ['이름', data.get('person')], ['소속', data.get('organization')],
+    ['이메일', data.get('email')], ['행사일', data.get('eventDate')],
+    ['세션', session.value + ' · ' + session.options[session.selectedIndex].text],
+    ['발표 형식', data.get('format')]
+  ];
+  const summary = document.getElementById('summary');
+  summary.replaceChildren();
+  values.forEach(function (entry) {
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = entry[0];
+    detail.textContent = entry[1];
+    summary.append(term, detail);
+  });
+  const now = new Date();
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  }).format(now).replace(/:/g, '');
+  document.getElementById('receiptNumber').textContent = 'WB-261210-' + time;
+  registration.hidden = true;
+  confirmation.hidden = false;
+  document.getElementById('doneTitle').focus();
+});
+document.getElementById('again').addEventListener('click', function () {
+  form.reset();
+  confirmation.hidden = true;
+  registration.hidden = false;
+  document.getElementById('person').focus();
+});
+</script>
+</body>
+</html>
